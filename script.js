@@ -4,13 +4,15 @@ function createParticles(canvasId, count = 60) {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   let particles = [];
+  let animId;
 
   function resize() {
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
+    canvas.width = canvas.offsetWidth || window.innerWidth;
+    canvas.height = canvas.offsetHeight || window.innerHeight;
   }
   resize();
   window.addEventListener('resize', resize);
+  screen.orientation && screen.orientation.addEventListener('change', () => setTimeout(resize, 200));
 
   for (let i = 0; i < count; i++) {
     particles.push({
@@ -40,7 +42,7 @@ function createParticles(canvasId, count = 60) {
       if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
     });
     ctx.globalAlpha = 1;
-    requestAnimationFrame(draw);
+    animId = requestAnimationFrame(draw);
   }
   draw();
 }
@@ -89,8 +91,11 @@ function openEnvelope() {
   }, 2000);
 }
 
+// Support both click and touch
 openBtn.addEventListener('click', openEnvelope);
+openBtn.addEventListener('touchend', (e) => { e.preventDefault(); openEnvelope(); }, { passive: false });
 envSeal.addEventListener('click', openEnvelope);
+envSeal.addEventListener('touchend', (e) => { e.preventDefault(); openEnvelope(); }, { passive: false });
 
 // ===== COUNTDOWN =====
 function updateCountdown() {
@@ -98,10 +103,9 @@ function updateCountdown() {
   const now = new Date();
   const diff = wedding - now;
   if (diff <= 0) {
-    document.getElementById('cd-days').textContent = '00';
-    document.getElementById('cd-hours').textContent = '00';
-    document.getElementById('cd-mins').textContent = '00';
-    document.getElementById('cd-secs').textContent = '00';
+    ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => {
+      document.getElementById(id).textContent = '00';
+    });
     return;
   }
   const d = Math.floor(diff / 86400000);
@@ -125,7 +129,7 @@ function initHero() {
 }
 
 // ===== SCROLL ANIMATIONS =====
-const observerOptions = { threshold: 0.15 };
+const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -40px 0px' };
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -170,11 +174,43 @@ document.head.appendChild(fadeOutStyle);
 acceptBtn.addEventListener('click', () => submitRSVP('accept'));
 declineBtn.addEventListener('click', () => submitRSVP('decline'));
 
+// ===== MUSIC TOGGLE =====
+const musicBtn = document.getElementById('music-btn');
+const bgMusic = document.getElementById('bg-music');
+const iconPlay = document.getElementById('music-icon-play');
+const iconPause = document.getElementById('music-icon-pause');
+let musicPlaying = false;
 
-// ===== GOLDEN SHIMMER EFFECT ON NAMES =====
+if (musicBtn && bgMusic) {
+  function toggleMusic() {
+    if (musicPlaying) {
+      bgMusic.pause();
+      musicPlaying = false;
+      musicBtn.classList.remove('playing');
+      iconPlay.style.display = '';
+      iconPause.style.display = 'none';
+    } else {
+      bgMusic.play().then(() => {
+        musicPlaying = true;
+        musicBtn.classList.add('playing');
+        iconPlay.style.display = 'none';
+        iconPause.style.display = '';
+      }).catch(() => {});
+    }
+  }
+  musicBtn.addEventListener('click', toggleMusic);
+  musicBtn.addEventListener('touchend', (e) => { e.preventDefault(); toggleMusic(); }, { passive: false });
+}
+
+// ===== GOLDEN SHIMMER ON NAMES =====
 const heroNames = document.querySelector('.hero-names');
 if (heroNames) {
   setInterval(() => {
     heroNames.style.textShadow = `0 0 ${20 + Math.random() * 20}px rgba(201,168,76,${0.1 + Math.random() * 0.15})`;
   }, 1500);
 }
+
+// ===== PREVENT SCROLL BOUNCE ON IOS =====
+document.addEventListener('touchmove', (e) => {
+  if (e.target.closest('#envelope-screen')) e.preventDefault();
+}, { passive: false });
