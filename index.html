@@ -9,7 +9,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Akash & Akshada">
   <meta name="format-detection" content="telephone=no">
-  <meta name="description" content="Akash & Akshada Engagement Ceremony — Sunday, 26 April 2026 at DeepLaxmi Mangle Karyalaya, Nashik">
+  <meta name="description"
+    content="Akash & Akshada Engagement Ceremony — Sunday, 26 April 2026 at DeepLaxmi Mangle Karyalaya, Nashik">
   <title>Akash & Akshada — Engagement Invitation</title>
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;600&family=Montserrat:wght@300;400&display=swap"
@@ -101,26 +102,24 @@
       <div class="section-inner">
         <div class="section-tag">Moments</div>
         <h2 class="section-title">Our Gallery</h2>
-        <div class="gallery-grid">
-          <div class="gallery-item tall">
-            <div class="gallery-img" style="background:url('image1.jpeg') center/cover no-repeat">
-              <div class="gallery-overlay"><span>2021</span></div>
-            </div>
+        <div class="slideshow-wrapper">
+          <!-- Slides -->
+          <div class="slide active" data-caption="Forever" style="background:url('image1.png') center/cover no-repeat">
           </div>
-          <div class="gallery-item">
-            <div class="gallery-img" style="background:url('image2.png') center/cover no-repeat">
-              <div class="gallery-overlay"><span>2022</span></div>
-            </div>
-          </div>
-          <div class="gallery-item">
-            <div class="gallery-img" style="background:url('image3.png') center/cover no-repeat">
-              <div class="gallery-overlay"><span>2025</span></div>
-            </div>
-          </div>
-          <div class="gallery-item wide">
-            <div class="gallery-img" style="background:url('image1.jpeg') center/cover no-repeat">
-              <div class="gallery-overlay"><span>Forever</span></div>
-            </div>
+          <div class="slide" data-caption="Forever" style="background:url('image2.png') center/cover no-repeat"></div>
+          <div class="slide" data-caption="Forever" style="background:url('image3.png') center/cover no-repeat"></div>
+          <div class="slide" data-caption="Forever" style="background:url('image1.png') center/cover no-repeat"></div>
+          <!-- Caption -->
+          <div class="slide-caption"><span id="slide-caption-text">Forever</span></div>
+          <!-- Arrows -->
+          <button class="slide-arrow slide-prev" id="slide-prev" aria-label="Previous">&#8249;</button>
+          <button class="slide-arrow slide-next" id="slide-next" aria-label="Next">&#8250;</button>
+          <!-- Dots -->
+          <div class="slide-dots" id="slide-dots">
+            <span class="slide-dot active" data-index="0"></span>
+            <span class="slide-dot" data-index="1"></span>
+            <span class="slide-dot" data-index="2"></span>
+            <span class="slide-dot" data-index="3"></span>
           </div>
         </div>
       </div>
@@ -248,11 +247,13 @@
   <button class="music-btn" id="music-btn" aria-label="Toggle music">
     <svg id="music-icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
       <path d="M9 18V5l12-2v13" />
-      <circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
     </svg>
-    <svg id="music-icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none">
-      <rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/>
-      <rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/>
+    <svg id="music-icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+      style="display:none">
+      <rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none" />
+      <rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none" />
     </svg>
   </button>
 
